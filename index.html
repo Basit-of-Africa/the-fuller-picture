@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fuller Picture</title>
+<meta name="claude:search" content="The Fuller Picture: a sourced, one-page website on Nigeria's recent progress: economy, infrastructure, energy, tech, students, culture and sport, with an honest section on what is still broken. Green and white poster design with a drawn river, bridge, port cranes and refinery at sunrise. Every figure links to a named source. A data-journalism progress tracker or national scorecard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a14);--ink:light-dark(#0f1a15,#eef5f1);--soft:light-dark(#4a5a52,#a9bcb2);--g:#007a48;--gd:light-dark(#006b40,#0f3d2b);--pale:light-dark(#e8f3ee,#11281e);--sun:#ffc533;--line:light-dark(#d5e2db,#22392e);--red:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 'Public Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,58px);font-weight:800}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800;max-width:22ch}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--gd);color:#fff}
+nav .wrap{display:flex;gap:6px 22px;align-items:center;padding:10px max(5vw,16px);overflow-x:auto;white-space:nowrap}
+nav b{font-family:Archivo;font-size:17px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;padding:10px 0;flex:none;opacity:.9}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+@media(max-width:900px){nav{position:static}}
+.hero{background:var(--g);color:#fff;padding-top:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{font-size:18px;color:#fff}
+.hero svg{width:100%;height:auto;display:block;border-radius:6px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(28px,4vw,48px);border-top:1px solid #ffffff40}
+.kpi{padding:18px 18px 4px 0}
+.kpi strong{display:block;font:800 clamp(30px,4vw,44px)/1 Archivo,sans-serif}
+.kpi span{display:block;font-size:14.5px;color:#e6f5ee;margin-top:8px}
+.kpi a{font-size:13px;color:#fff}
+.kpi.hot strong{color:var(--sun)}
+@media(max-width:820px){.hero .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lead{font-size:18px;color:var(--soft);margin-top:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:32px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:32px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.big{font:800 clamp(40px,6vw,64px)/1 Archivo,sans-serif;color:var(--g)}
+:root[data-theme=dark] .big{color:#3ddc97}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:#3ddc97}}
+.src{font-size:13.5px;color:var(--soft)}
+.src a{color:var(--soft)}
+.note{font-size:14.5px;color:var(--soft);border-left:3px solid var(--sun);padding-left:12px;margin-top:18px;max-width:68ch}
+.bars{margin-top:18px;display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:26px;background:var(--g);border-radius:3px}
+.bar.pl i{background:repeating-linear-gradient(135deg,var(--g) 0 6px,transparent 6px 11px);outline:2px solid var(--g);outline-offset:-2px}
+.bar b{font-weight:600;text-align:right}
+.pale{background:var(--pale)}
+.steps{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:4px solid var(--g)}
+.steps li{padding:16px 18px 0 0;position:relative}
+.steps li::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--g)}
+.steps time{display:block;font:700 15px Archivo,sans-serif;color:var(--g);margin:8px 0 4px}
+.steps p{font-size:15px;margin:6px 0}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr);border-top:0;border-left:4px solid var(--g);padding-left:22px}.steps li{padding:0 0 22px}.steps li::before{top:2px;left:-34px}.steps time{margin-top:0}}
+.card h3{margin:10px 0 6px}
+.card p{font-size:15.5px}
+.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--g);color:#fff;padding:2px 8px;border-radius:3px}
+.fix{background:var(--gd);color:#eef5f1}
+.fix .lead,.fix .src,.fix .src a{color:#c4dccf}
+.fix .big{color:var(--sun)!important}
+.fix .card{border-top:1px solid #ffffff33;padding-top:16px}
+ol.refs{padding-left:1.3em;columns:2 340px;column-gap:40px;font-size:14.5px}
+ol.refs li{break-inside:avoid;margin-bottom:8px}
+footer{background:var(--g);color:#fff;font-size:15px}
+footer p{margin:0 0 6px}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="wrap">
+<b>The Fuller Picture</b>
+<a href="#economy">Economy</a><a href="#built">What got built</a><a href="#energy">Energy</a><a href="#tech">Tech</a><a href="#people">Students, culture, sport</a><a href="#fix">Still to fix</a><a href="#sources">Sources</a>
+</div></nav>
+
+<header class="hero band">
+<div class="wrap">
+<div>
+<h1>Nigeria is still building</h1>
+<p style="margin-top:18px">The struggles since #EndSARS are real, and this site does not hide them. But they are not the whole story. Bridges, ports, rail lines, a giant refinery, billion-dollar companies, champions and new laws have also arrived. Every figure here links to a named source you can check.</p>
+</div>
+<svg viewBox="0 0 640 400" role="img" aria-labelledby="svgt">
+<title id="svgt">Drawing of a sunrise over a river, with a long bridge, port cranes and refinery towers on the far bank</title>
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b5e3b"/><stop offset="1" stop-color="#f7d774"/></linearGradient>
+<linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb59a"/><stop offset="1" stop-color="#0f4d34"/></linearGradient>
+</defs>
+<rect width="640" height="400" fill="url(#sky)"/>
+<circle cx="430" cy="232" r="64" fill="#ffc533"/>
+<circle cx="430" cy="232" r="88" fill="#ffc533" opacity=".18"/>
+<g fill="#a9cdb9" opacity=".75">
+<rect x="20" y="200" width="22" height="50"/><rect x="46" y="178" width="16" height="72"/><rect x="66" y="210" width="28" height="40"/><rect x="98" y="190" width="14" height="60"/><rect x="560" y="196" width="18" height="54"/><rect x="582" y="214" width="34" height="36"/>
+</g>
+<g fill="#2f7a58">
+<rect x="150" y="170" width="16" height="80"/><rect x="172" y="150" width="20" height="100"/><path d="M200 250v-62a10 10 0 0 1 20 0v62z"/><rect x="226" y="196" width="12" height="54"/><rect x="146" y="214" width="96" height="36"/>
+<rect x="179" y="138" width="6" height="14"/>
+</g>
+<g stroke="#1d5c41" stroke-width="5" fill="none" stroke-linecap="round">
+<path d="M480 250V150h70M500 150l-20 34M550 150v22"/>
+<path d="M540 250V168h56M556 168l-16 28M596 168v18"/>
+</g>
+<rect x="468" y="232" width="150" height="18" fill="#1d5c41"/>
+<rect x="476" y="220" width="30" height="12" fill="#e0574c"/><rect x="508" y="220" width="30" height="12" fill="#f2f2f2"/><rect x="540" y="220" width="30" height="12" fill="#2b7bb9"/>
+<rect y="250" width="640" height="150" fill="url(#riv)"/>
+<g fill="#ffe6a0" opacity=".55"><rect x="390" y="262" width="80" height="4" rx="2"/><rect x="404" y="276" width="52" height="4" rx="2"/><rect x="414" y="290" width="32" height="3" rx="1.5"/></g>
+<path d="M0 318 Q320 286 640 318 v12 Q320 298 0 330z" fill="#e9f2ec"/>
+<path d="M0 330 Q320 298 640 330 v6 Q320 306 0 336z" fill="#8fb3a1"/>
+<g fill="#cfe0d6">
+<rect x="70" y="326" width="12" height="74"/><rect x="190" y="310" width="12" height="90"/><rect x="314" y="302" width="12" height="98"/><rect x="438" y="310" width="12" height="90"/><rect x="558" y="326" width="12" height="74"/>
+</g>
+<g fill="#7fa594"><rect x="78" y="326" width="4" height="74"/><rect x="198" y="310" width="4" height="90"/><rect x="322" y="302" width="4" height="98"/><rect x="446" y="310" width="4" height="90"/><rect x="566" y="326" width="4" height="74"/></g>
+<g font-family="'Public Sans',sans-serif" font-size="13" font-weight="600" fill="#ffffff">
+<text x="146" y="128">Refinery</text>
+<text x="490" y="138">Deep sea port</text>
+<text x="24" y="372">A bridge across the Niger</text>
+</g>
+</svg>
+</div>
+<div class="wrap kpis">
+<div class="kpi hot"><strong>$50.45bn</strong><span>Foreign reserves, a 13-year high (Feb 2026)</span><a href="https://www.state.gov/reports/2026-investment-climate-statements/nigeria">US State Dept</a></div>
+<div class="kpi"><strong>Off</strong><span>the FATF grey list, October 2025</span><a href="https://www.fatf-gafi.org/en/publications/High-risk-and-other-monitored-jurisdictions/increased-monitoring-october-2025.html">FATF</a></div>
+<div class="kpi"><strong>650,000</strong><span>Barrels a day at the Dangote refinery</span><a href="https://www.ogj.com/refining-processing/news/55420568/dangote-awards-contracts-advancing-lekki-refining-complex-expansion">Oil &amp; Gas Journal</a></div>
+<div class="kpi"><strong>10th</strong><span>African title for the Super Falcons (2025)</span><a href="https://theconversation.com/nigeria-wins-its-10th-wafcon-title-but-womens-football-has-never-been-more-competitive-261861">The Conversation</a></div>
+</div>
+</header>
+
+<section id="economy" class="band">
+<div class="wrap">
+<h2>The economy is steadier than it was two years ago</h2>
+<p class="lead">After the painful 2023–24 reforms (fuel subsidy removal and a unified exchange rate), several key signs have turned in the right direction.</p>
+<div class="grid2">
+<div>
+<div class="big">13.92%</div>
+<h3 style="margin-top:8px">Inflation, November 2026, falling for three months</h3>
+<div class="bars" id="infl"></div>
+<p class="src" style="margin-top:12px">Headline inflation, rebased series. Source: <a href="https://www.cbn.gov.ng/rates/inflrates.html">Central Bank of Nigeria</a></p>
+</div>
+<div>
+<div class="big">3.89%</div>
+<h3 style="margin-top:8px">GDP growth, Q1 2026, up from 3.13% a year earlier</h3>
+<p style="margin-top:10px">Manufacturing grew 3.29%, and the non-oil economy made up 96% of output. The NBS also finished rebasing GDP and the price index, so the numbers now reflect today's economy.</p>
+<p class="src">Source: <a href="https://www.nigerianstat.gov.ng/">National Bureau of Statistics</a></p>
+</div>
+</div>
+<div class="grid3">
+<div class="card"><span class="tag">Markets</span><h3>Stock market up 51.19% in 2025</h3><p>The NGX All-Share Index closed the year at 155,613 points, one of the best runs of any market.</p><p class="src"><a href="https://www.state.gov/reports/2026-investment-climate-statements/nigeria">US State Dept, 2026</a></p></div>
+<div class="card"><span class="tag">Reserves</span><h3>About 9.7 months of import cover</h3><p>Reserves rose from about $45.5bn at the end of 2025 to $50.45bn in February 2026.</p><p class="src"><a href="https://www.state.gov/reports/2026-investment-climate-statements/nigeria">US State Dept</a>; <a href="https://gtco-plc.files.svdcdn.com/production/general/2025-Macroeconomic-Review-and-2026-Outlook.pdf?dm=1790623171">GTCO review</a></p></div>
+<div class="card"><span class="tag">Trust</span><h3>Off the money-laundering grey list</h3><p>The FATF removed Nigeria from increased monitoring in October 2025, alongside South Africa, Mozambique and Burkina Faso. That makes cross-border banking easier.</p><p class="src"><a href="https://www.fatf-gafi.org/en/publications/High-risk-and-other-monitored-jurisdictions/increased-monitoring-october-2025.html">FATF</a></p></div>
+</div>
+<p class="note">Read these fairly: part of the stock market and reserve gains reflects the weaker naira, and growth of 3–4% is still too slow for a fast-growing population.</p>
+</div>
+</section>
+
+<section id="built" class="band pale">
+<div class="wrap">
+<h2>Things that now exist that did not in 2020</h2>
+<p class="lead">Large projects, long promised, that are now open and in use.</p>
+<ol class="steps" id="steps"></ol>
+</div>
+</section>
+
+<section id="energy" class="band">
+<div class="wrap">
+<div class="grid2" style="margin-top:0">
+<div>
+<h2>Nigeria now refines its own fuel</h2>
+<p class="lead">For decades, Africa's biggest oil producer imported most of its petrol. The Dangote refinery in the Lekki Free Zone now supplies the home market and exports fuel abroad.</p>
+<div class="bars" id="ref"></div>
+<p class="src" style="margin-top:12px">Capacity in barrels a day; striped bar is planned, in two phases from 2025 to 2030. Source: <a href="https://www.ogj.com/refining-processing/news/55420568/dangote-awards-contracts-advancing-lekki-refining-complex-expansion">Oil &amp; Gas Journal, Nov 2026</a>; <a href="https://www.theafricareport.com/410571/how-dangote-refinery-redrew-global-fuel-trade-flows-in-two-years/">The Africa Report</a></p>
+</div>
+<div>
+<h2>States can now build their own power markets</h2>
+<p class="lead">The Electricity Act 2023, signed in June 2023, ended the federal monopoly on regulating power. States can set up their own regulators and markets, and NERC has been handing over to them.</p>
+<p class="src"><a href="https://nerc.gov.ng/media/update-on-electricity-regulation-transition-to-state-electricity-regulators/">NERC</a>; <a href="https://www.undp.org/nigeria/blog/two-years-later-how-nigerias-electricity-act-2023-powering-transformation">UNDP Nigeria</a></p>
+<p class="note">Supply is still far below demand: a law opens the door, but the lights depend on what gets built through it.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="tech" class="band pale">
+<div class="wrap">
+<h2>Many of Africa's tech giants grew up in Nigeria</h2>
+<p class="lead">Four of the nine African unicorns on Afridigest's 2025 list (Interswitch, Flutterwave, OPay and Moniepoint) built their business in Nigeria. The 2022 Startup Act gave founders tax breaks and a legal framework.</p>
+<div class="grid3" id="tech-cards"></div>
+</div>
+</section>
+
+<section id="people" class="band">
+<div class="wrap">
+<h2>Students, artists and athletes keep winning</h2>
+<div class="grid3" id="ppl"></div>
+</div>
+</section>
+
+<section id="fix" class="band fix">
+<div class="wrap">
+<h2 style="color:#fff">What is still broken</h2>
+<p class="lead">This page would not be honest without this section. Progress is real, and so are these.</p>
+<div class="grid3">
+<div class="card"><div class="big">63%</div><h3>of Nigerians below the national poverty line (2025)</h3><p class="src">World Bank estimate. <a href="https://www.worldbank.org/en/country/nigeria/overview">World Bank</a></p></div>
+<div class="card"><div class="big">15,878</div><h3>people killed in political violence in 2025, the most on record</h3><p class="src"><a href="https://data.humdata.org/dataset/nigeria-acled-conflict-data">ACLED</a></p></div>
+<div class="card"><div class="big">0</div><h3>soldiers or police charged over the Lekki toll gate shooting, five years on</h3><p class="src"><a href="https://www.aljazeera.com/features/2025/10/20/nigerias-victims-of-endsars-protest-violence-await-justice-five-years-on">Al Jazeera, Oct 2025</a></p></div>
+</div>
+<p style="margin-top:28px;color:#eef5f1">The young people who marched in 2020 deserve both: justice for what happened, and an honest record of what the country is building for them.</p>
+</div>
+</section>
+
+<section id="sources" class="band">
+<div class="wrap">
+<h2>Sources and method</h2>
+<p class="lead">We only include facts that a named, checkable source reports. We use official data first (CBN, NBS, FATF, NERC), then major international outlets. Where a number needs context, the note is beside it.</p>
+<ol class="refs" id="refs"></ol>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<p><b>The Fuller Picture</b> is an independent project showing what Nigeria has built alongside what it still has to fix.</p>
+<p>Before sharing: add who runs and funds this site here. Readers trust a page more when they know who is behind it.</p>
+<p>Last checked: December 2026. Spotted an error? Tell us and we will correct it.</p>
+</div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bars=(el,rows,max)=>{$(el).innerHTML=rows.map(r=>`<div class="bar${r.pl?' pl':''}"><span>${esc(r.l)}</span><i style="width:${(r.v/max*100).toFixed(1)}%"></i><b>${esc(r.t)}</b></div>`).join('')};
+bars('infl',[{l:'Sep 2026',v:14.63,t:'14.63%'},{l:'Oct 2026',v:14.06,t:'14.06%'},{l:'Nov 2026',v:13.92,t:'13.92%'}],15);
+bars('ref',[{l:'Today',v:650,t:'650k'},{l:'Planned by 2030',v:1400,t:'1.4m',pl:1}],1400);
+
+const steps=[
+{d:'Dec 2022',h:'Second Niger Bridge',p:'A 1.6 km bridge near Onitsha, with a 10.3 km highway, opens to traffic, easing the old bridge between the South-East and the rest of the country.',s:'Wikipedia',u:'https://en.wikipedia.org/wiki/Second_Niger_bridge'},
+{d:'Jan 2023',h:'Lekki Deep Sea Port',p:'Nigeria\u2019s first deep sea port opens, able to take the largest container ships.',s:'China Development Bank',u:'https://www.cdb.com.cn/English/xwzx_715/khdt/202304/t20230410_10744.html'},
+{d:'2023',h:'Lagos Blue Line rail',p:'The 13 km line carries about 2 million passengers in its first year.',s:'Heinrich B\u00f6ll Stiftung / LAMATA',u:'https://ng.boell.org/sites/default/files/2025-03/moving-lagos_the-blue-line-and-the-future-of-mass-transit.pdf'},
+{d:'2024',h:'Dangote refinery runs',p:'Africa\u2019s largest refinery starts producing diesel, jet fuel and then petrol.',s:'Wikipedia',u:'https://en.wikipedia.org/wiki/Dangote_refinery'},
+{d:'Oct 2024',h:'Lagos Red Line rail',p:'A second Lagos rail line opens, with 8 stations running and 4 more being built.',s:'Wikipedia',u:'https://en.wikipedia.org/wiki/Red_Line_(Lagos_Transit)'}
+];
+$('steps').innerHTML=steps.map(x=>`<li><time>${esc(x.d)}</time><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p><p class="src"><a href="${esc(x.u)}">${esc(x.s)}</a></p></li>`).join('');
+
+const card=x=>`<div class="card"><span class="tag">${esc(x.t)}</span><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p><p class="src">${x.s.map(s=>`<a href="${esc(s[1])}">${esc(s[0])}</a>`).join('; ')}</p></div>`;
+$('tech-cards').innerHTML=[
+{t:'Fintech',h:'Flutterwave valued at $3.25bn',p:'The Lagos-founded payments company raised a Series E in June 2026, according to TechCabal.',s:[['African fintech unicorns roundup','https://fintechtunisia.com/blog/african-fintech-unicorns.html']]},
+{t:'Fintech',h:'Moniepoint became a unicorn in 2024',p:'It joined Interswitch, Flutterwave and OPay as a Nigerian company worth over $1bn, and processes more than a billion transactions a month.',s:[['The Africa Report','https://www.theafricareport.com/367481/how-moniepoint-became-nigerias-latest-unicorn/'],['Africa: The Big Deal','https://thebigdeal.substack.com/p/unicorns']]},
+{t:'Law',h:'Nigeria Startup Act, October 2022',p:'Signed on 19 October 2022, it gives labelled startups tax incentives, a regulatory sandbox and a council to represent them.',s:[['TechCrunch','https://techcrunch.com/2022/10/19/nigerian-president-muhammadu-buhari-signs-the-nigeria-startup-act-into-law/'],['Legal 500','https://www.legal500.com/intelligence/nigeria/corporate-commercial-law/the-tech-startup-ecosystem-gets-long-awaited-nigeria-startup-act']]}
+].map(card).join('');
+
+$('ppl').innerHTML=[
+{t:'Education',h:'1.1 million students got loans',p:'The Nigerian Education Loan Fund has paid out \u20a6400.9bn in student loans across 325 institutions, so fewer students drop out over fees.',s:[['TVC News','https://www.tvcnews.tv/nelfund-disburses-%E2%82%A6400-9bn-in-student-loans-to-1-1m-beneficiaries-across-325-institutions/'],['NELFUND','https://nelf.gov.ng/']]},
+{t:'Music',h:'Afrobeats wins at the Grammys',p:'Burna Boy won Best Global Music Album in 2021 for Twice as Tall. Tems has won Grammys too, including for \u201cLove Me JeJe\u201d.',s:[['Grammy.com','https://www.grammy.com/news/african-grammy-winners-in-history-2024-grammys/'],['Wikipedia','https://en.wikipedia.org/wiki/List_of_Nigerian_Grammy_Award_winners_and_nominees']]},
+{t:'Sport',h:'Super Falcons: 10 African titles',p:'In July 2025 they came back from 2\u20130 down to beat hosts Morocco 3\u20132 and win a record tenth WAFCON.',s:[['Forbes','https://www.forbes.com/sites/sindiswamabunda/2025/07/27/ten-titles-one-legacy-nigerias-super-falcons-reign-supreme-at-wafcon-2024/'],['The Conversation','https://theconversation.com/nigeria-wins-its-10th-wafcon-title-but-womens-football-has-never-been-more-competitive-261861']]}
+].map(card).join('');
+
+const links=[...document.querySelectorAll('main a, section a, header a')].filter(a=>a.href.startsWith('http')&&!a.closest('#refs'));
+const seen=new Map();links.forEach(a=>{if(!seen.has(a.href))seen.set(a.href,a.textContent.trim())});
+$('refs').innerHTML=[...seen].map(([u,t])=>`<li><a href="${esc(u)}">${esc(t)}</a> <span class="src">${esc(new URL(u).hostname.replace(/^www\./,''))}</span></li>`).join('');
+}
+</script>
+</body>
+</html>
